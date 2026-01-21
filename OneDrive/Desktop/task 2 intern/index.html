@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Registration Form</title>
+</head>
+<body style="background-color: #f0f0f0; font-family: Arial; padding: 20px;">
+    
+    <div style="max-width: 500px; margin: 0 auto; background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+        
+        <h1 style="color: #333; text-align: center;">Registration Form</h1>
+        <p style="text-align: center; color: #666;">Please fill out all fields</p>
+        
+        <!-- Error message area -->
+        <div id="errorMsg" style="background-color: #ffebee; color: #c62828; padding: 10px; border-radius: 4px; display: none; margin-bottom: 15px;">
+        </div>
+        
+        <!-- Success message area -->
+        <div id="successMsg" style="background-color: #e8f5e9; color: #2e7d32; padding: 10px; border-radius: 4px; display: none; margin-bottom: 15px;">
+        </div>
+        
+        <form id="registrationForm" action="/submit" method="POST" style="margin-top: 20px;">
+            
+            <!-- Full Name -->
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 5px; color: #333; font-weight: bold;">Full Name:</label>
+                <input type="text" id="fullname" name="fullname" 
+                       style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;"
+                       placeholder="Enter your full name">
+                <span id="nameError" style="color: red; font-size: 12px; display: none;">Please enter your full name</span>
+            </div>
+            
+            <!-- Email -->
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 5px; color: #333; font-weight: bold;">Email Address:</label>
+                <input type="text" id="email" name="email" 
+                       style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;"
+                       placeholder="your.email@example.com">
+                <span id="emailError" style="color: red; font-size: 12px; display: none;">Please enter a valid email</span>
+            </div>
+            
+            <!-- Phone Number -->
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 5px; color: #333; font-weight: bold;">Phone Number:</label>
+                <input type="text" id="phone" name="phone" 
+                       style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;"
+                       placeholder="123-456-7890">
+                <span id="phoneError" style="color: red; font-size: 12px; display: none;">Please enter a valid phone number</span>
+            </div>
+            
+            <!-- Age -->
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 5px; color: #333; font-weight: bold;">Age:</label>
+                <input type="text" id="age" name="age" 
+                       style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;"
+                       placeholder="Enter your age">
+                <span id="ageError" style="color: red; font-size: 12px; display: none;">Age must be between 18 and 100</span>
+            </div>
+            
+            <!-- Password -->
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 5px; color: #333; font-weight: bold;">Password:</label>
+                <input type="password" id="password" name="password" 
+                       style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;"
+                       placeholder="Enter password">
+                <span id="passwordError" style="color: red; font-size: 12px; display: none;">Password must be at least 6 characters</span>
+            </div>
+            
+            <!-- Confirm Password -->
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 5px; color: #333; font-weight: bold;">Confirm Password:</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" 
+                       style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;"
+                       placeholder="Re-enter password">
+                <span id="confirmPasswordError" style="color: red; font-size: 12px; display: none;">Passwords do not match</span>
+            </div>
+            
+            <!-- Submit Button -->
+            <button type="submit" 
+                    style="width: 100%; padding: 12px; background-color: #001f3f; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold;"
+                    onmouseover="this.style.backgroundColor='#001529'" 
+                    onmouseout="this.style.backgroundColor='#001f3f'">
+                Register
+            </button>
+            
+        </form>
+        
+        <p style="text-align: center; margin-top: 20px; color: #666; font-size: 14px;">
+            Already have an account? <a href="#" style="color: #001f3f; text-decoration: none;">Login here</a>
+        </p>
+        
+    </div>
+    
+    <script>
+        // Client-side validation using inline JavaScript
+        
+        // Get the form
+        var form = document.getElementById('registrationForm');
+        
+        // Add event listener for form submission
+        form.addEventListener('submit', function(event) {
+            // Prevent the form from submitting initially
+            event.preventDefault();
+            
+            // Clear previous error messages
+            document.getElementById('errorMsg').style.display = 'none';
+            document.getElementById('successMsg').style.display = 'none';
+            document.getElementById('nameError').style.display = 'none';
+            document.getElementById('emailError').style.display = 'none';
+            document.getElementById('phoneError').style.display = 'none';
+            document.getElementById('ageError').style.display = 'none';
+            document.getElementById('passwordError').style.display = 'none';
+            document.getElementById('confirmPasswordError').style.display = 'none';
+            
+            // Get form values
+            var fullname = document.getElementById('fullname').value;
+            var email = document.getElementById('email').value;
+            var phone = document.getElementById('phone').value;
+            var age = document.getElementById('age').value;
+            var password = document.getElementById('password').value;
+            var confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Validation flag
+            var isValid = true;
+            
+            // Validate full name
+            if (fullname.trim() === '') {
+                document.getElementById('nameError').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validate email (simple check)
+            if (email.trim() === '' || email.indexOf('@') === -1 || email.indexOf('.') === -1) {
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validate phone (check if it has numbers)
+            var phoneNumbers = phone.replace(/[^0-9]/g, '');
+            if (phoneNumbers.length < 10) {
+                document.getElementById('phoneError').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validate age
+            var ageNum = parseInt(age);
+            if (isNaN(ageNum) || ageNum < 18 || ageNum > 100) {
+                document.getElementById('ageError').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validate password length
+            if (password.length < 6) {
+                document.getElementById('passwordError').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validate password match
+            if (password !== confirmPassword) {
+                document.getElementById('confirmPasswordError').style.display = 'block';
+                isValid = false;
+            }
+            
+            // If all validations pass, submit the form
+            if (isValid) {
+                // Submit form data to server
+                submitFormData();
+            } else {
+                // Show error message
+                var errorDiv = document.getElementById('errorMsg');
+                errorDiv.textContent = 'Please fix the errors above before submitting.';
+                errorDiv.style.display = 'block';
+            }
+        });
+        
+        // Function to submit form data to server
+        function submitFormData() {
+            // Get form data
+            var formData = {
+                fullname: document.getElementById('fullname').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                age: document.getElementById('age').value,
+                password: document.getElementById('password').value
+            };
+            
+            // Send data to server using fetch
+            fetch('/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(function(response) {
+                return response.json();
+            })
+            .then(function(data) {
+                if (data.success) {
+                    // Show success message
+                    var successDiv = document.getElementById('successMsg');
+                    successDiv.textContent = data.message;
+                    successDiv.style.display = 'block';
+                    
+                    // Clear form
+                    document.getElementById('registrationForm').reset();
+                } else {
+                    // Show error message
+                    var errorDiv = document.getElementById('errorMsg');
+                    errorDiv.textContent = data.message;
+                    errorDiv.style.display = 'block';
+                }
+            })
+            .catch(function(error) {
+                // Show error message
+                var errorDiv = document.getElementById('errorMsg');
+                errorDiv.textContent = 'Error submitting form. Please try again.';
+                errorDiv.style.display = 'block';
+            });
+        }
+    </script>
+    
+</body>
+</html>
